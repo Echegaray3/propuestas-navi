@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Comercial - Al Solito Posto x Navi</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap");
+
+    :root {
+      --brand: #040480;
+      --brand-light: #04048011;
+      --accent: #e94560;
+      --bg: #f1f5f9;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -33px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      padding: 20px 0;
+    }
+
+    /* COVER PAGE */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 80px;
+      background: linear-gradient(135deg, var(--brand) 0%, #06064d 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      border-radius: var(--radius);
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .logo {
+      width: 100px;
+      height: auto;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 2;
+      display: block;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      padding: 5px 14px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: #fff;
+      display: inline-block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-item {
+      border-left: 2px solid rgba(255, 255, 255, 0.2);
+      padding-left: 15px;
+    }
+
+    .meta-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* CONTENT PAGES */
+    .page {
+      padding: 60px 80px;
+      max-width: 900px;
+      margin: 40px auto;
+      background: var(--white);
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius);
+    }
+
+    .sh {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 40px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sn {
+      color: var(--brand);
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      opacity: 0.2;
+    }
+
+    .sh h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      margin: 20px 0 10px;
+      color: var(--brand);
+      font-size: 16px;
+    }
+
+    p {
+      color: #475569;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    strong {
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    ul {
+      margin-bottom: 16px;
+      margin-left: 20px;
+      color: #475569;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* CARDS & TABLES */
+    .card {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-bottom: 24px;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    thead {
+      background: #f8fafc;
+      color: var(--brand);
+    }
+
+    th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* INVESTMENT */
+    .investment-card {
+      border-top: 4px solid var(--brand);
+    }
+
+    .total-row {
+      background: var(--brand);
+      color: white !important;
+      font-weight: 700;
+    }
+
+    .total-row td {
+      color: white !important;
+      padding: 16px;
+      font-size: 15px;
+    }
+
+    /* TIMELINE */
+    .tl {
+      margin: 20px 0;
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .tl::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e2e8f0;
+    }
+
+    .ti {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .ti::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 4px #fff;
+    }
+
+    .ti .wk {
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .ti .ds {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* SIGNATURES */
+    .sigs {
+      display: flex;
+      gap: 40px;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .sb {
+      flex: 1;
+      text-align: center;
+    }
+
+    .sl {
+      height: 1px;
+      background: #cbd5e1;
+      margin-bottom: 12px;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .st {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .sn2 {
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--brand);
+      color: white !important;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    @page {
+      margin: 0;
+      size: A4;
+    }
+
+    /* PRINT OPTIMIZATION */
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .cover {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        min-height: 100vh;
+        page-break-after: always;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        padding: 50px 80px;
+      }
+
+      .card,
+      table,
+      .sigs {
+        page-break-inside: avoid;
+      }
+
+      .sh {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--brand);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cover">
+    <img src="https://www.navitechlabs.com/assets/logo-sin-fondo.webp" alt="Logo Navi" class="logo">
+
+    <div class="badge">Propuesta Estratégica</div>
+    <h1>Automatización Operativa</h1>
+    <p class="sub">Fase de Transformación Digital: Al Solito Posto x NAVI</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-label">Fecha</div>
+        <div class="meta-value">21 de mayo de 2024</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Preparado por</div>
+        <div class="meta-value">Juan Diego Espinosa — Navi</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Dirigido a</div>
+        <div class="meta-value">Gerencia — Al Solito Posto</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Validez</div>
+        <div class="meta-value">30 días</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="sh">
+      <div class="sn">01</div>
+      <h2>Descripción del Proyecto</h2>
+    </div>
+    <div class="card">
+      <p>Tras la visita técnica y el análisis del estado actual del restaurante, se propone una <strong>Fase de
+          Transformación Digital</strong> enfocada en eliminar la carga administrativa manual. El objetivo es
+        profesionalizar la gestión de inventarios y automatizar el flujo de reservas.</p>
+      <p>Esta solución no solo digitaliza, sino que introduce <strong>asistencia inteligente</strong> para que el
+        registro de datos sea una tarea de segundos, permitiendo que el personal se concentre en la excelencia del
+        servicio al cliente.</p>
+    </div>
+
+    <div class="sh">
+      <div class="sn">02</div>
+      <h2>Alcance de los Módulos</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:35%">M&oacute;dulo</th>
+          <th>Descripci&oacute;n T&eacute;cnica</th>
+          <th style="width:100px;text-align:right">Inversi&oacute;n</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M&oacute;dulo 1: Control de Stock Eficiente</strong></td>
+          <td>Gesti&oacute;n de inventarios con <strong>interfaz multimodal</strong> (voz, fotos de albaranes o texto).
+            Sincronizaci&oacute;n directa con base de datos.</td>
+          <td style="text-align:right">500 &euro;</td>
+        </tr>
+        <tr>
+          <td><strong>M&oacute;dulo 2: Gestor de Reservas y Dep&oacute;sitos</strong></td>
+          <td>Sistema de validaci&oacute;n de aforo en tiempo real. Gesti&oacute;n automatizada de dep&oacute;sitos de
+            garant&iacute;a para grupos superiores a 10 comensales.</td>
+          <td style="text-align:right">300 &euro;</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sh">
+      <div class="sn">03</div>
+      <h2>Detalle de Funcionalidades</h2>
+    </div>
+    <div class="card">
+      <h3>Módulo 1: Stock 360 (Asistente Multimodal)</h3>
+      <ul>
+        <li><strong>Registro Ágil:</strong> Actualización mediante comandos de voz ("He gastado 5 cajas de pasta") o
+          fotos de facturas.</li>
+        <li><strong>Trazabilidad:</strong> Histórico para detectar mermas o necesidades de pedido de forma proactiva.
+        </li>
+        <li><strong>Adaptabilidad:</strong> Sincronización completa con la estructura de datos existente.</li>
+      </ul>
+
+      <h3 style="margin-top:20px;">Módulo 2: Reservas Estratégicas</h3>
+      <ul>
+        <li><strong>Lógica de Mesas:</strong> Asignación automática según comensales y configuración del salón.</li>
+        <li><strong>Protocolo de Grupos:</strong> Automatización de fianza para grupos grandes, asegurando rentabilidad.
+        </li>
+        <li><strong>Autogestión:</strong> Reserva con confirmación inmediata bajo reglas del restaurante.</li>
+      </ul>
+    </div>
+
+    <div class="sh">
+      <div class="sn">04</div>
+      <h2>Cronograma (4 Semanas)</h2>
+    </div>
+    <div class="tl">
+      <div class="ti">
+        <div class="wk">Semana 1</div>
+        <div class="ds">Auditoría de base de datos actual y configuración del entorno de inventario.</div>
+      </div>
+      <div class="ti">
+        <div class="wk">Semana 2</div>
+        <div class="ds">Desarrollo e integración del asistente de voz/imagen para el stock.</div>
+      </div>
+      <div class="ti">
+        <div class="wk">Semana 3</div>
+        <div class="ds">Configuración del motor de reservas, reglas de depósitos y asignación de mesas.</div>
+      </div>
+      <div class="ti">
+        <div class="wk">Semana 4</div>
+        <div class="ds">Pruebas en entorno real, formación del personal y puesta en marcha.</div>
+      </div>
+    </div>
+
+    <div class="sh">
+      <div class="sn">05</div>
+      <h2>Resumen de Inversión</h2>
+    </div>
+    <div class="card investment-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th style="text-align:right;width:150px">Importe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desarrollo Integral de Automatización (Módulo 1 + Módulo 2)</td>
+            <td style="text-align:right">800 €</td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL (sin IVA)</td>
+            <td style="text-align:right">800 €</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--text-muted);margin:0;"><strong>Forma de pago:</strong> 50% al inicio del
+        proyecto (400 €) y 50% a la entrega final (400 €).</p>
+    </div>
+
+    <div class="sh">
+      <div class="sn">06</div>
+      <h2>Condiciones Generales</h2>
+    </div>
+    <div class="card">
+      <ul>
+        <li><strong>Garantía:</strong> 30 días de corrección de errores tras la entrega final.</li>
+        <li><strong>Propiedad:</strong> El sistema pasa a ser propiedad de Al Solito Posto tras el pago íntegro.</li>
+        <li><strong>Requisito:</strong> Facilitar acceso a inventario y plano de mesas en la Semana 1.</li>
+      </ul>
+    </div>
+
+    <div class="sh">
+      <div class="sn">07</div>
+      <h2>Conclusión</h2>
+    </div>
+    <div class="card" style="background: var(--brand-light); border: none; padding: 30px; text-align: center;">
+      <p style="margin-bottom: 24px;">
+        Esta propuesta busca transformar la operativa de <strong>Al Solito Posto</strong> en un modelo eficiente,
+        trazable y escalable, eliminando fricciones administrativas y mejorando la rentabilidad por mesa.
+      </p>
+      <a href="https://www.navitechlabs.com/" class="btn">Visitar navitechlabs.com</a>
+    </div>
+
+    <div class="sigs">
+      <div class="sb">
+        <div class="st">PROVEEDOR</div>
+        <div class="sl" style="margin-top:40px"></div>
+        <div class="sn2">Juan Diego Espinosa — NAVI</div>
+      </div>
+      <div class="sb">
+        <div class="st">CLIENTE</div>
+        <div class="sl" style="margin-top:40px"></div>
+        <div class="sn2">Gerencia — Al Solito Posto</div>
+      </div>
+    </div>
+
+    <div class="footer">© 2024 Navi · Propuesta confidencial para Al Solito Posto</div>
+  </div>
+</body>
+
+</html>
